@@ -1,6 +1,34 @@
-import type { INodeProperties } from 'n8n-workflow';
+import {
+	NodeOperationError,
+	type IExecuteSingleFunctions,
+	type IHttpRequestOptions,
+	type INodeProperties,
+} from 'n8n-workflow';
 
 export const BASE_URL = 'https://app.tryfiremark.com/api/v1';
+
+/** The API's pattern for `market`: a market id (country, then language) or `all`. */
+export const MARKET_PATTERN = /^([A-Z]{2}-[a-z]{2}|all)$/;
+
+/** Checks the Market option before the request: trimmed, left out when empty, refused when not a market. */
+export async function checkMarket(
+	this: IExecuteSingleFunctions,
+	requestOptions: IHttpRequestOptions,
+): Promise<IHttpRequestOptions> {
+	const qs = { ...(requestOptions.qs ?? {}) };
+	const market = typeof qs.market === 'string' ? qs.market.trim() : qs.market;
+	if (market === undefined || market === null || market === '') {
+		delete qs.market;
+	} else if (typeof market !== 'string' || !MARKET_PATTERN.test(market)) {
+		throw new NodeOperationError(
+			this.getNode(),
+			`Market "${String(market)}" is not a market. Use a market ID like GB-en (country in capitals, then language), or all for All markets.`,
+		);
+	} else {
+		qs.market = market;
+	}
+	return { ...requestOptions, qs };
+}
 
 /** The brand picker; shown for `resource` only when one is given (the trigger has no resources). */
 export function brandLocator(resource?: string[]): INodeProperties {
@@ -45,6 +73,17 @@ export const groupOption: INodeProperties = {
 		loadOptionsDependsOn: ['brand.value'],
 	},
 	routing: { send: { type: 'query', property: 'group' } },
+};
+
+export const marketOption: INodeProperties = {
+	displayName: 'Market',
+	name: 'market',
+	type: 'string',
+	default: '',
+	placeholder: 'e.g. GB-en',
+	description:
+		"For a brand tracked in several countries: a market ID (country in capitals, then language, like GB-en), or all for All markets. Leave the option out for the brand's primary market.",
+	routing: { send: { type: 'query', property: 'market', preSend: [checkMarket] } },
 };
 
 export const runOption: INodeProperties = {

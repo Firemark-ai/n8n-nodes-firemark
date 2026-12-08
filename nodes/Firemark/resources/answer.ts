@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { brandLocator, periodOptions, runOption } from '../shared';
+import { brandLocator, marketOption, periodOptions, runOption } from '../shared';
 
 const show = { resource: ['answer'] };
 
@@ -45,6 +45,6 @@ export const answerDescription: INodeProperties[] = [
 		placeholder: 'Add Option',
 		default: {},
 		displayOptions: { show },
-		options: [runOption, ...periodOptions],
+		options: [marketOption, runOption, ...periodOptions],
 	},
 ];
