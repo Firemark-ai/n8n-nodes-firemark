@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (unreleased)
+
+- Market option on Result, Prompt (both sources), Run, Answer, Digital PR, Change, Gap, Source Gap, Competitor and Engine, sent as `market`: a market ID like `GB-en`, or `all` for All markets. Left out, the brand's primary market. A value that is not a market ID or `all` is refused before the request. Brand → Get Many has none: `GET /brands` takes no market.
+- Change → Get with a Market and Since Run left empty takes the run before the latest from that market's run log.
+- `test/openapi.json` updated to the current published spec.
+
 ## 0.1.1
 
 - Published from GitHub Actions with an npm provenance statement. Publication versions are encoded in request paths.

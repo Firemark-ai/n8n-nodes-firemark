@@ -239,3 +239,52 @@ test('the trigger polls the run log: nothing on first activation, then one item 
 	assert.equal(manual[0].json.changes, undefined);
 	assert.equal(staticData.lastRunId, 'r4');
 });
+
+test('every operation but Brand → Get Many offers Market, sent as market with the spec pattern', () => {
+	const { MARKET_PATTERN } = require(`${root}dist/nodes/Firemark/shared.js`);
+	for (const { resource, op, source } of cases) {
+		const url = evalExpr(op.routing.request.url, { ...SAMPLE, source });
+		const path = toTemplate(url);
+		const specMarket = spec.paths[path].get.parameters.find((p) => p.in === 'query' && p.name === 'market');
+		const fields = queryParams(resource, op.value, source).filter((q) => q.name === 'market');
+		if (resource === 'brand') {
+			assert.equal(specMarket, undefined, 'GET /brands takes no market');
+			assert.equal(fields.length, 0, 'Brand → Get Many has no Market');
+			continue;
+		}
+		assert.ok(specMarket, `${path} takes market`);
+		assert.equal(fields.length, 1, `${resource}.${op.value}${source ? ` (${source})` : ''} has one Market field`);
+		assert.equal(MARKET_PATTERN.source, specMarket.schema.pattern);
+	}
+});
+
+test('Market is trimmed, left out when empty, and refused when it is not a market', async () => {
+	const { checkMarket } = require(`${root}dist/nodes/Firemark/shared.js`);
+	const ctx = { getNode: () => ({ name: 'Firemark', type: 'firemark', typeVersion: 1, parameters: {} }) };
+	const send = (market) => checkMarket.call(ctx, { url: '/x', qs: { group: 'g1', market } });
+	assert.deepEqual((await send('GB-en')).qs, { group: 'g1', market: 'GB-en' });
+	assert.deepEqual((await send(' all ')).qs, { group: 'g1', market: 'all' });
+	assert.deepEqual((await send('')).qs, { group: 'g1' });
+	assert.deepEqual((await send(undefined)).qs, { group: 'g1' });
+	for (const bad of ['gb-en', 'GB-EN', 'GB', 'ALL', 'GB_en', 'GBR-en']) {
+		await assert.rejects(send(bad), /is not a market\. Use a market ID like GB-en/, bad);
+	}
+});
+
+test('Change → Get with a Market picks the default since run from that market\'s run log', async () => {
+	const change = props.find((p) => p.name === 'operation' && p.displayOptions?.show?.resource?.includes('change'));
+	const [preSend] = change.options[0].routing.send.preSend;
+	const runs = [
+		{ run_id: 'r2', date: '2026-10-18', index: 2, status: 'published', is_latest: true },
+		{ run_id: 'r1', date: '2026-10-11', index: 1, status: 'published', is_latest: false },
+	];
+	const seen = [];
+	const ctx = (market) => ({
+		getNodeParameter: (name, fallback) => (name === 'brand' ? 'BRAND-ID' : name === 'options.market' ? market : fallback),
+		helpers: { httpRequestWithAuthentication: async (_cred, req) => (seen.push(req.qs), { runs }) },
+	});
+	assert.deepEqual((await preSend.call(ctx('GB-en'), { qs: {} })).qs, { since: 'r1' });
+	assert.deepEqual((await preSend.call(ctx(''), { qs: {} })).qs, { since: 'r1' });
+	assert.deepEqual(seen, [{ market: 'GB-en' }, undefined]);
+	assert.ok(spec.paths['/brands/{brand}/runs'].get.parameters.some((p) => p.in === 'query' && p.name === 'market'));
+});
