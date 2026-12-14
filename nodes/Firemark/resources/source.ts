@@ -19,7 +19,9 @@ const channelsOption: INodeProperties = {
 	default: false,
 	description:
 		"Whether to add the answers citing the brand's own profiles, listings and posts, beside its website. Only for a brand whose channels are counted; for any other brand the result is as without it. The channels come in the whole document, so this outputs one item, as if Split Into Items were off.",
-	routing: { send: { type: 'query', property: 'channels', value: '={{ $value ? "true" : undefined }}' } },
+	routing: {
+		send: { type: 'query', property: 'channels', value: '={{ $value ? "true" : undefined }}' },
+	},
 };
 
 export const sourceDescription: INodeProperties[] = [
@@ -45,7 +47,8 @@ export const sourceDescription: INodeProperties[] = [
 						postReceive: [
 							{
 								type: 'rootProperty',
-								enabled: '={{ $parameter.splitIntoItems && !($parameter.options && $parameter.options.channels) }}',
+								enabled:
+									'={{ $parameter.splitIntoItems && !($parameter.options && $parameter.options.channels) }}',
 								properties: { property: 'sites' },
 							},
 						],
