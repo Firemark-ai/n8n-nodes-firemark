@@ -1,5 +1,12 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { brandedOption, brandLocator, groupOption, periodOptions, splitIntoItems } from '../shared';
+import {
+	brandedOption,
+	brandLocator,
+	groupOption,
+	marketOption,
+	periodOptions,
+	splitIntoItems,
+} from '../shared';
 
 const show = { resource: ['competitor'] };
 
@@ -45,6 +52,6 @@ export const competitorDescription: INodeProperties[] = [
 		placeholder: 'Add Option',
 		default: {},
 		displayOptions: { show },
-		options: [brandedOption, groupOption, ...periodOptions],
+		options: [brandedOption, groupOption, marketOption, ...periodOptions],
 	},
 ];

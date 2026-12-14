@@ -1,5 +1,12 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { brandedOption, brandLocator, groupOption, periodOptions, runOption } from '../shared';
+import {
+	brandedOption,
+	brandLocator,
+	groupOption,
+	marketOption,
+	periodOptions,
+	runOption,
+} from '../shared';
 
 const show = { resource: ['digitalPr'] };
 
@@ -35,6 +42,6 @@ export const digitalPrDescription: INodeProperties[] = [
 		placeholder: 'Add Option',
 		default: {},
 		displayOptions: { show },
-		options: [brandedOption, groupOption, runOption, ...periodOptions],
+		options: [brandedOption, groupOption, marketOption, runOption, ...periodOptions],
 	},
 ];

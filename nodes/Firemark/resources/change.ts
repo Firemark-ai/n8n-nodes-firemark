@@ -1,6 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { sinceQuery } from '../runLog';
-import { brandedOption, brandLocator, engineOption, groupOption } from '../shared';
+import { brandedOption, brandLocator, engineOption, groupOption, marketOption } from '../shared';
 
 const show = { resource: ['change'] };
 
@@ -64,6 +64,6 @@ export const changeDescription: INodeProperties[] = [
 		placeholder: 'Add Option',
 		default: {},
 		displayOptions: { show },
-		options: [brandedOption, engineOption, groupOption],
+		options: [brandedOption, engineOption, groupOption, marketOption],
 	},
 ];

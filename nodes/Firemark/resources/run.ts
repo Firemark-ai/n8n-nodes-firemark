@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { brandLocator } from '../shared';
+import { brandLocator, marketOption } from '../shared';
 
 const show = { resource: ['run'] };
 
@@ -44,5 +44,14 @@ export const runDescription: INodeProperties[] = [
 		description:
 			'Whether to output one item per run. Turn off to get the whole run log as one item, with its next run and cadence label.',
 		displayOptions: { show },
+	},
+	{
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show },
+		options: [marketOption],
 	},
 ];

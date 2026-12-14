@@ -31,13 +31,16 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 | Digital PR | Get | `GET /brands/{brand}/digital-pr`: Digital PR placements and how often the answers cite them; by run, prompt group, period, or unbranded answers only |
 | Change | Get | `GET /brands/{brand}/changes`: what changed that passed Firemark's rules since a run (the claims the change email sends, gap changes, own-page labels and sentiment), each with its sentence. Since Run is picked from the brand's published runs or entered by ID; left empty, the run before the latest. When nothing newer is published, `new_run` is `false` and `statement` says so |
 | Gap | Get Many | `GET /brands/{brand}/gaps`: where the brand loses, ordered for action, one item per gap prompt (Kind **Changes**: one per gap opened or closed). Kind: Missing (a competitor named, the brand not), Engine Split, Unlinked or Changes. Options: engine, funnel stages, competitor, run or period, runs looked back over, prompt group, unbranded only, limit and cursor |
+| Source | Get Many | `GET /brands/{brand}/sources`: the sites the answers cite in the latest published run, one item per site, most cited first, with how many of those answers name the brand and how many name a competitor. By prompt group, run or period, market, or unbranded answers only. **Include Your Channels** adds `channels`: the answers citing the brand's own profiles, listings and posts, by channel and page, with Firemark's own sentences. It outputs the whole document as one item, and only for a brand whose channels are counted |
 | Source Gap | Get Many | `GET /brands/{brand}/source-gaps`: the sites cited where a competitor is named and the brand is not, one item per site, most gap answers first. Same options as Gap |
 | Competitor | Get Many | `GET /brands/{brand}/competitors`: each tracked competitor against the brand, one item per competitor: answers naming it with their base, by engine, head to head, rank and sentiment. By prompt group, period, or unbranded answers only |
 | Engine | Get Many | `GET /brands/{brand}/engines`: how often each AI engine names the brand, one item per engine: answers naming it with the engine's base, share and range, by stage, history and sentiment. By prompt group, period, or unbranded answers only |
 
 The brand is picked from a searchable list or entered by ID. Prompt groups are listed for the chosen brand.
 
-Gap, Source Gap, Competitor and Engine output one item per row by default. Turn off **Split Into Items** to get the whole document as one item, with its `statement`, `order_line` and `context`. The rows and documents are passed through unchanged: every `line`, `sentence` and `statement` is Firemark's own wording.
+**Markets.** Every operation except Brand → Get Many has a **Market** option, sent as `market`, for a brand tracked in several countries: a market ID, country in capitals then language (`GB-en`), or `all` for All markets. Leave it out for the brand's primary market; for a brand with one market it changes nothing. `GET /brands` does not list a brand's markets, so Market is typed in, and the node refuses a value that is not a market ID or `all` before it calls the API. A run that was not asked in the market answers 404 with code `no_market`. The documents of a run asked in several markets carry a `markets` object (the market they are for, the primary market and every market of the run). On Change → Get, a Market with Since Run left empty takes the run before the latest from that market's run log.
+
+Source, Gap, Source Gap, Competitor and Engine output one item per row by default. Turn off **Split Into Items** to get the whole document as one item, with its `statement`, `order_line` and `context`. The rows and documents are passed through unchanged: every `line`, `sentence` and `statement` is Firemark's own wording.
 
 The node can also be used as a tool by n8n's AI Agent.
 
@@ -72,11 +75,11 @@ Needs an n8n version with community node support and resource locators (n8n 1.0 
 
 **Limits.** Each key may make 60 requests a minute (300 across a workspace's keys). Over the limit the API answers 429 with a `Retry-After` header. For loops over many brands or prompts, turn on **Retry On Fail** in the node's settings, or add a **Wait** node.
 
-**When results change.** Each brand runs on its cadence (daily, weekly or monthly). The **Firemark Trigger** fires once per newly published run, so a workflow acts only when there is something new. Publication versions never change, so a version's documents can be cached.
+**When results change.** Each brand runs on its cadence (daily, every 3 days, weekly or monthly). A plan may not offer every cadence yet. The **Firemark Trigger** fires once per newly published run, so a workflow acts only when there is something new. Publication versions never change, so a version's documents can be cached.
 
 **Gaps.** A gap is an answer that names a tracked competitor and not the brand. Report how many engines and how many runs, never a percentage, keep the rows in the order `order_line` states, and don't say why a gap moved.
 
-**Errors.** API errors come back with a `code` (for example `unauthorised`, `plan_required`, `no_brand`, `bad_run_id`, `bad_period`, `bad_parameter`, `no_competitor`, `group_empty`, `rate_limited`) and n8n shows the message. A period (`range`, or `from` and `to`) can't be combined with a run ID.
+**Errors.** API errors come back with a `code` (for example `unauthorised`, `plan_required`, `no_brand`, `bad_run_id`, `bad_period`, `bad_market`, `no_market`, `bad_parameter`, `no_competitor`, `group_empty`, `rate_limited`) and n8n shows the message. A period (`range`, or `from` and `to`) can't be combined with a run ID.
 
 ### Example workflow: new run → changes → Slack
 
@@ -94,6 +97,10 @@ Another: Schedule Trigger → Firemark (Brand → Get Many) → Firemark (Gap �
 - [Firemark REST API reference](https://app.tryfiremark.com/api/v1/openapi.json) (OpenAPI 3.1)
 
 ## Version history
+
+### 0.2.0 (unreleased)
+
+Market option on every operation except Brand → Get Many.
 
 ### 0.1.1
 

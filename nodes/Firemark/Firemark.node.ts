@@ -11,6 +11,7 @@ import { gapDescription } from './resources/gap';
 import { promptDescription } from './resources/prompt';
 import { resultDescription } from './resources/result';
 import { runDescription } from './resources/run';
+import { sourceDescription } from './resources/source';
 import { sourceGapDescription } from './resources/sourceGap';
 
 export class Firemark implements INodeType {
@@ -57,6 +58,7 @@ export class Firemark implements INodeType {
 					{ name: 'Prompt', value: 'prompt' },
 					{ name: 'Result', value: 'result' },
 					{ name: 'Run', value: 'run' },
+					{ name: 'Source', value: 'source' },
 					{ name: 'Source Gap', value: 'sourceGap' },
 				],
 				default: 'brand',
@@ -71,6 +73,7 @@ export class Firemark implements INodeType {
 			...promptDescription,
 			...resultDescription,
 			...runDescription,
+			...sourceDescription,
 			...sourceGapDescription,
 		],
 	};
