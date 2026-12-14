@@ -273,7 +273,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -651,7 +651,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -936,7 +936,7 @@
       "get": {
         "operationId": "getPublication",
         "summary": "Get a publication",
-        "description": "One publication of the brand: its run, reason and the addresses of its documents.",
+        "description": "One publication of the brand: its run, reason and the addresses of its documents. With `market`, the addresses are that market's documents (they carry `market`).",
         "tags": [
           "Read"
         ],
@@ -964,7 +964,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -1205,7 +1205,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -1482,7 +1482,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -1749,7 +1749,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -1956,7 +1956,7 @@
       "get": {
         "operationId": "getPromptAnswers",
         "summary": "Get a prompt's answers",
-        "description": "One prompt's stored answers in a run: per engine the status, the full answer text, a snippet, the cited sources, the model and the matches. Without a query, the brand's latest published run; `run` names another published run, or a period names its latest run. Answers are kept for 13 months.",
+        "description": "One prompt's stored answers in a run: per engine the status, the full answer text, a snippet, the cited sources, the model and the matches. Without a query, the brand's latest published run; `run` names another published run, or a period names its latest run. Answers are kept for 13 months. An answer is asked in one market: `market` names it (`all` is refused with `one_market`); left out, the brand's primary.",
         "tags": [
           "Read"
         ],
@@ -2043,7 +2043,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -2090,7 +2090,7 @@
             }
           },
           "400": {
-            "description": "`bad_run_id`, `bad_period`, `bad_market`. Not cached.",
+            "description": "`bad_run_id`, `bad_period`, `one_market`, `bad_market`. Not cached.",
             "headers": {
               "Cache-Control": {
                 "description": "`no-store`.",
@@ -2115,6 +2115,12 @@
                     "value": {
                       "error": "Not a period: range is a preset, from and to are dates (YYYY-MM-DD), compare is none or previous, and a period is not given with run.",
                       "code": "bad_period"
+                    }
+                  },
+                  "one_market": {
+                    "value": {
+                      "error": "An answer is asked in one market: name it, like market=GB-en, not all.",
+                      "code": "one_market"
                     }
                   },
                   "bad_market": {
@@ -2388,7 +2394,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -2727,7 +2733,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -2970,7 +2976,7 @@
       "get": {
         "operationId": "listSources",
         "summary": "List cited sites",
-        "description": "The sites cited in the brand's latest published run (the top 100, most cited first), each with its type and whether one of the brand's Digital PR placements was cited on it, the answers citing each type and the `source_lead` claim. `run`, `group`, `branded=off` and a period as on `/digital-pr`. Types are worked out when read, never published: an override or a newly typed site changes the body with no new publication.",
+        "description": "The sites cited in the brand's latest published run (the top 100, most cited first), each with its type and whether one of the brand's Digital PR placements was cited on it, the answers citing each type and the `source_lead` claim. `run`, `group`, `branded=off` and a period as on `/digital-pr`. Types are worked out when read, never published: an override or a newly typed site changes the body with no new publication. `channels=true` adds the brand's listed channels, where they are counted.",
         "tags": [
           "Read"
         ],
@@ -3069,10 +3075,22 @@
             }
           },
           {
+            "name": "channels",
+            "in": "query",
+            "required": false,
+            "description": "`true` adds `channels`: answers citing the brand's listed profiles, listings and posts, beside its website. Left out, the body is as before.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true"
+              ]
+            }
+          },
+          {
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -3471,7 +3489,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -3879,7 +3897,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -4256,7 +4274,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -4694,7 +4712,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -5135,7 +5153,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -5501,7 +5519,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -5843,7 +5861,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -6185,7 +6203,7 @@
             "name": "market",
             "in": "query",
             "required": false,
-            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it.",
+            "description": "A market id (`GB-en`) or `all` (All markets), for a brand tracked in several countries. Default the brand's primary market: a brand of one market reads as without it. A market the brand has paused (it runs in its primary only for now), or `all` while one is, answers 404 `no_market` with `paused` (the paused market ids) and `line` (why, in a sentence).",
             "schema": {
               "type": "string",
               "pattern": "^([A-Z]{2}-[a-z]{2}|all)$"
@@ -6461,7 +6479,7 @@
           },
           "code": {
             "type": "string",
-            "description": "The contract: never renamed or removed, and its status does not change. Known codes: unauthorised, plan_required, rate_limited, too_many_failures, bad_run_id, bad_market, no_market, no_brand, not_published, no_publication, document_missing, no_answers, no_group, group_empty, no_run, all_branded, bad_period, no_run_in_period, bad_site, no_site, not_stored, bad_parameter, no_competitor. A code not listed may be added later: treat it by its status."
+            "description": "The contract: never renamed or removed, and its status does not change. Known codes: unauthorised, plan_required, rate_limited, too_many_failures, bad_run_id, bad_market, one_market, no_market, no_brand, not_published, no_publication, document_missing, no_answers, no_group, group_empty, no_run, all_branded, bad_period, no_run_in_period, bad_site, no_site, not_stored, bad_parameter, no_competitor. A code not listed may be added later: treat it by its status."
           },
           "field": {
             "description": "`bad_period`: the query key at fault (`range`, `from`, `to`, `compare` or `run`). `bad_parameter`: the query key whose value the route does not take.",
@@ -8605,6 +8623,577 @@
           "period": {
             "description": "With a period (`range`, `from`, `to`).",
             "$ref": "#/components/schemas/Period"
+          },
+          "channels": {
+            "description": "With `channels=true`, for a brand whose profiles, listings and posts are counted: answers citing them, split from the website (`linked_split`), the channels-only answers' outcomes, every channel and cited page with its last four runs, and the rules (`say`, `lines`). Left out otherwise, so the body is as before.",
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "ready",
+                  "not_known",
+                  "recounting",
+                  "empty",
+                  "no_run"
+                ]
+              },
+              "run": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "number": {
+                        "type": "integer"
+                      },
+                      "date": {
+                        "type": "string"
+                      },
+                      "known": {
+                        "type": "boolean"
+                      },
+                      "short": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "number",
+                      "date",
+                      "known",
+                      "short"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "type": "integer"
+              },
+              "listed": {
+                "type": "integer"
+              },
+              "base": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "answers": {
+                        "type": "integer"
+                      },
+                      "by_engine": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "required": [
+                      "answers",
+                      "by_engine"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "answers": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "k": {
+                        "type": "integer"
+                      },
+                      "n": {
+                        "type": "integer"
+                      },
+                      "share": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "k",
+                      "n",
+                      "share"
+                    ],
+                    "description": "Count: k of n; share (k over n) only when n is 20 or more, else null."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "linked_split": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "website_only": {
+                        "type": "integer"
+                      },
+                      "channels_only": {
+                        "type": "integer"
+                      },
+                      "both": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "website_only",
+                      "channels_only",
+                      "both"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcomes": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "named": {
+                        "type": "integer"
+                      },
+                      "competitor": {
+                        "type": "integer"
+                      },
+                      "nobody": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "named",
+                      "competitor",
+                      "nobody"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "statement": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "ChangeSentence: the product's wording of a change."
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "ch_cited",
+                        "ch_change",
+                        "ch_only"
+                      ]
+                    },
+                    "rule": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "version"
+                      ]
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "evidence": {},
+                    "sentence": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "rule",
+                    "state",
+                    "evidence",
+                    "sentence"
+                  ]
+                }
+              },
+              "lines": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "say": {
+                "type": "string"
+              },
+              "by_channel": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "answers": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "by_engine": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    },
+                    "change": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "previous": {
+                              "type": "integer"
+                            },
+                            "state": {
+                              "type": "string",
+                              "enum": [
+                                "up",
+                                "down",
+                                "level"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "previous",
+                            "state"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "last4": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "line": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "key",
+                    "url",
+                    "label",
+                    "category",
+                    "answers",
+                    "by_engine",
+                    "change",
+                    "last4",
+                    "line"
+                  ]
+                }
+              },
+              "channels_total": {
+                "type": "integer"
+              },
+              "by_category": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "channels": {
+                      "type": "integer"
+                    },
+                    "answers": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "name",
+                    "channels",
+                    "answers"
+                  ]
+                }
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "string"
+                    },
+                    "pages": {
+                      "type": "integer"
+                    },
+                    "kind": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "answers": {
+                      "type": "integer"
+                    },
+                    "engines": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "heat": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "page",
+                    "pages",
+                    "kind",
+                    "key",
+                    "category",
+                    "answers",
+                    "engines",
+                    "heat"
+                  ]
+                }
+              },
+              "items_total": {
+                "type": "integer"
+              },
+              "other": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "answers": {
+                        "type": "integer"
+                      },
+                      "pages": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "answers",
+                      "pages"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last4": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "number": {
+                      "type": "integer"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "known": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "number",
+                    "date",
+                    "known"
+                  ]
+                }
+              },
+              "suggested": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "answers": {
+                      "type": "integer"
+                    },
+                    "base": {
+                      "type": "integer"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "suggested_for": {
+                      "type": "string"
+                    },
+                    "group": {
+                      "type": "object",
+                      "properties": {
+                        "keys": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "line": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "keys",
+                        "line"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "key",
+                    "url",
+                    "answers",
+                    "base",
+                    "category"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "available",
+              "state",
+              "run",
+              "revision",
+              "listed",
+              "base",
+              "answers",
+              "linked_split",
+              "outcomes",
+              "statement",
+              "claims",
+              "lines",
+              "say",
+              "by_channel",
+              "channels_total",
+              "by_category",
+              "items",
+              "items_total",
+              "other",
+              "last4"
+            ]
           }
         },
         "required": [
@@ -10111,6 +10700,27 @@
                 },
                 "date": {
                   "type": "string"
+                },
+                "market": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    },
+                    "on": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ]
+                },
+                "line": {
+                  "type": "string"
                 }
               },
               "required": [
@@ -10236,6 +10846,27 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "market": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            },
+                            "on": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ]
+                        },
+                        "line": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -16797,6 +17428,11 @@
                     "month": {
                       "type": "string",
                       "pattern": "^\\d{4}-\\d{2}$"
+                    },
+                    "market": {
+                      "description": "Additive: the market the run was asked in, only in a history that crosses a change of country.",
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}-[a-z]{2}$"
                     }
                   }
                 }
@@ -17985,6 +18621,31 @@
           },
           "note": {
             "type": "string"
+          },
+          "market": {
+            "$ref": "#/components/schemas/ResultsMarketMove"
+          }
+        }
+      },
+      "ResultsMarketMove": {
+        "description": "Additive: on a break where the brand's country changed (kind stays definition), the market before and after. Runs either side are shown, never joined or compared.",
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}-[a-z]{2}$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}-[a-z]{2}$"
+          },
+          "on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           }
         }
       },
@@ -18415,6 +19076,28 @@
                     "definition",
                     "basket"
                   ]
+                },
+                "market": {
+                  "description": "Additive: on a divider where the brand's country changed (kind stays definition), the market before and after.",
+                  "type": "object",
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}-[a-z]{2}$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}-[a-z]{2}$"
+                    },
+                    "on": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    }
+                  }
                 }
               }
             }

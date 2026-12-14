@@ -117,7 +117,8 @@ for (const { resource, op, source } of cases) {
 			const sp = specParams.get(q.name);
 			assert.ok(sp, `query parameter ${q.name} (field ${q.field}) is in the spec for ${path}`);
 			if (q.values && sp.schema.enum) {
-				for (const v of q.values)
+				// A value of undefined is not sent (a switch that is off).
+				for (const v of q.values.filter((x) => x !== undefined))
 					assert.ok(sp.schema.enum.includes(v), `${q.name}=${v} is one of ${sp.schema.enum}`);
 			}
 		}
@@ -136,12 +137,32 @@ test("the brief's operations are all covered", () => {
 		'getDigitalPr',
 		'getChanges',
 		'listGaps',
+		'listSources',
 		'listSourceGaps',
 		'listCompetitors',
 		'listEngines',
 	]) {
 		assert.ok(covered.includes(id), `${id} is reachable from the node`);
 	}
+});
+
+test('Source → Get Many sends channels=true only when asked, and then outputs the whole document', () => {
+	const channels = props
+		.find((p) => p.name === 'options' && p.displayOptions?.show?.resource?.includes('source'))
+		.options.find((o) => o.name === 'channels');
+	assert.equal(channels.routing.send.property, 'channels');
+	const value = (v) => evalExpr(channels.routing.send.value, { $value: v });
+	assert.equal(value(true), 'true');
+	assert.equal(value(false), undefined);
+	const op = props.find((p) => p.name === 'operation' && p.displayOptions?.show?.resource?.includes('source')).options[0];
+	const enabled = (parameter) => evalExpr(op.routing.output.postReceive[0].enabled, parameter);
+	assert.equal(enabled({ splitIntoItems: true, options: {} }), true);
+	assert.equal(enabled({ splitIntoItems: true }), true);
+	assert.equal(enabled({ splitIntoItems: true, options: { channels: true } }), false);
+	assert.equal(enabled({ splitIntoItems: false, options: {} }), false);
+	const schema = spec.components.schemas.SourcesResponse;
+	assert.ok(schema.properties.channels, 'channels is in the spec');
+	assert.ok(!schema.required.includes('channels'), 'channels is not always there');
 });
 
 test('the node has no write operations', () => {
