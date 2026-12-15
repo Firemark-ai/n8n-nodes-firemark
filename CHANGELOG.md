@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-15)
 
 - Source (Get Many): `GET /brands/{brand}/sources`, the sites the answers cite, one item per site. **Include Your Channels** sends `channels=true` and outputs the whole document with the `channels` block: the answers citing the brand's own profiles, listings and posts. For a brand whose channels are not counted the document is as without it.
 - The README names the cadence `every_3_days` (daily, every 3 days, weekly or monthly). The node reads the cadence from the run log and does not set it.
