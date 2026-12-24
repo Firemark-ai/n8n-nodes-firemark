@@ -51,10 +51,10 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "1.6.3",
+		"@n8n/node-cli": "1.7.3",
 		"eslint": "10.17.0",
 		"prettier": "3.10.3",
-		"release-it": "21.2.0",
+		"release-it": "21.3.0",
 		"typescript": "5.9.3"
 	},
 	"peerDependencies": {
